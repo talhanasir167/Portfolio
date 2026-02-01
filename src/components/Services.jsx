@@ -28,48 +28,86 @@ const services = [
 ]
 
 const Services = () => {
-  const [scrollY, setScrollY] = useState(0)
   const servicesRef = useRef(null)
+  const [visibleItems, setVisibleItems] = useState({})
 
   useEffect(() => {
     const handleScroll = () => {
       if (servicesRef.current) {
-        const rect = servicesRef.current.getBoundingClientRect()
-        setScrollY(window.scrollY - rect.top)
+        const items = servicesRef.current.querySelectorAll('[data-service-item]')
+        const windowH = window.innerHeight
+
+        items.forEach((item) => {
+          const rect = item.getBoundingClientRect()
+          const itemTop = rect.top
+          const itemH = rect.height
+          const itemId = item.getAttribute('data-service-id')
+
+          // Calculate visibility: fade in when entering viewport, fade out when leaving
+          let opacity = 1
+          
+          // Fade in from bottom
+          if (itemTop > windowH * 0.2 && itemTop < windowH * 0.8) {
+            // Fully visible in middle of viewport
+            opacity = 1
+          } else if (itemTop < windowH * 0.2) {
+            // Fading in from bottom
+            opacity = Math.max(0, (itemTop + itemH * 0.5) / (windowH * 0.7))
+          } else if (itemTop > windowH * 0.8) {
+            // Fading out at top
+            opacity = Math.max(0, 1 - (itemTop - windowH * 0.8) / (windowH * 0.2))
+          }
+
+          setVisibleItems(prev => ({
+            ...prev,
+            [itemId]: opacity
+          }))
+        })
       }
     }
 
     window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    handleScroll() // Initial calculation
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+    }
   }, [])
 
   return (
     <section id="services" className="py-0" ref={servicesRef}>
       <div className="w-full">
-        {services.map((service, index) => (
+        {services.map((service) => (
           <div
             key={service.id}
+            data-service-item
+            data-service-id={service.id}
             className={`flex flex-col ${service.reverse ? 'md:flex-row-reverse' : 'md:flex-row'} min-h-screen`}
+            style={{
+              opacity: visibleItems[service.id] !== undefined ? visibleItems[service.id] : 0,
+              transition: 'opacity 0.3s ease-out',
+              willChange: 'opacity'
+            }}
           >
             {/* Content Side - Dark Background */}
-            <div className="w-full md:w-1/2 bg-black flex items-center justify-center p-12 md:p-20">
-              <div className="max-w-2xl">
-                <h3 className="text-6xl md:text-8xl lg:text-9xl font-bold text-white mb-8 uppercase leading-[0.9] tracking-tight">
+            <div className="w-full md:w-1/2 bg-black flex items-center justify-center p-8 md:p-12 lg:p-16">
+              <div className="w-full max-w-[500px]">
+                <h3 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-4 md:mb-6 uppercase leading-[0.9] tracking-tight">
                   {service.title}
                 </h3>
-                <p className="text-xl md:text-2xl text-white/80 mb-10 font-light leading-relaxed">
+                <p className="text-base md:text-lg lg:text-xl text-white/80 mb-6 md:mb-8 font-light leading-relaxed">
                   {service.description}
                 </p>
-                <div className="flex flex-wrap gap-3 mb-10">
+                <div className="flex flex-wrap gap-2 md:gap-3 mb-6 md:mb-8">
                   {service.tags.map((tag, i) => (
-                    <span key={i} className="text-white text-sm font-medium bg-white/10 px-5 py-2.5 rounded-md">
+                    <span key={i} className="text-white text-xs md:text-sm font-medium border border-white/30 bg-transparent px-3 md:px-4 py-1.5 md:py-2 rounded-md hover:border-white/50 transition-colors">
                       {tag}
                     </span>
                   ))}
                 </div>
                 <a 
                   href="#plans"
-                  className="inline-block px-12 py-5 bg-[#00f0a0] text-black font-semibold rounded-md hover:bg-[#00f0a0]/90 transition-all hover:scale-105 text-sm uppercase tracking-wide"
+                  className="inline-block px-8 md:px-10 py-3 md:py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-md hover:opacity-90 transition-all hover:scale-105 text-xs md:text-sm uppercase tracking-wide"
                 >
                   EXPLORE PLANS
                 </a>
@@ -77,25 +115,16 @@ const Services = () => {
             </div>
 
             {/* Image Side */}
-            <div className="w-full md:w-1/2 relative h-[60vh] md:h-screen">
-              <div 
-                className="absolute inset-0"
-                style={{
-                  transform: `translateY(${scrollY * 0.08}px)`,
-                  transition: 'transform 0.1s ease-out'
+            <div className="w-full md:w-1/2 relative h-[50vh] md:h-screen">
+              <img 
+                src={`/${service.image}`}
+                alt={service.title}
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  e.target.style.display = 'none'
+                  e.target.parentElement.style.background = '#f5f5dc'
                 }}
-              >
-                <img 
-                  src={`/${service.image}`}
-                  alt={service.title}
-                  className="w-full h-full object-cover"
-                  onError={(e) => {
-                    e.target.style.display = 'none'
-                    e.target.parentElement.style.background = '#1a1a1a'
-                  }}
-                />
-                <div className="absolute inset-0 bg-black/10" />
-              </div>
+              />
             </div>
           </div>
         ))}

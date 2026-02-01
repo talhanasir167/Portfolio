@@ -22,20 +22,99 @@ const blogPosts = [
   }
 ]
 
+import { useEffect, useRef, useState } from 'react'
+
 const Blog = () => {
+  const blogRef = useRef(null)
+  const [scrollProgress, setScrollProgress] = useState(0)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (blogRef.current) {
+        const blogTop = blogRef.current.offsetTop
+        const blogH = blogRef.current.offsetHeight
+        const windowH = window.innerHeight
+        const scrollY = window.scrollY
+        
+        // Calculate position relative to viewport
+        const sectionStart = blogTop - windowH * 0.5
+        const sectionEnd = blogTop + blogH
+        const currentPos = scrollY
+        
+        let progress = 0
+        
+        // Fast fade in when entering (first 15% of section)
+        if (currentPos < blogTop + blogH * 0.15) {
+          const fadeInStart = sectionStart
+          const fadeInEnd = blogTop + blogH * 0.15
+          // Fast fade in - linear for quick transition
+          progress = Math.min(1, (currentPos - fadeInStart) / (fadeInEnd - fadeInStart))
+        }
+        // Slow fade out when leaving (after 30% of section)
+        else if (currentPos > blogTop + blogH * 0.3) {
+          const fadeOutStart = blogTop + blogH * 0.3
+          const fadeOutEnd = sectionEnd + windowH * 0.5
+          const fadeProgress = (currentPos - fadeOutStart) / (fadeOutEnd - fadeOutStart)
+          // Slow fade out - use cubic for very slow progression
+          progress = 1 - Math.pow(Math.min(1, fadeProgress), 0.3) * 0.7 // Slows down, stops at 30%
+        }
+        // Fully visible in middle
+        else {
+          progress = 1
+        }
+        
+        setScrollProgress(1 - progress) // Invert: 0 = visible, 1 = faded
+      }
+    }
+
+    const handleResize = () => {
+      handleScroll()
+    }
+
+    window.addEventListener('scroll', handleScroll)
+    window.addEventListener('resize', handleResize)
+    handleScroll()
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [])
+
   return (
-    <section className="py-32 px-6 lg:px-12">
+    <section ref={blogRef} className="py-32 px-6 lg:px-12 bg-black overflow-hidden">
       <div className="max-w-[1920px] mx-auto">
-        {/* Section Title */}
+        {/* Section Title with Embedded Image */}
         <div className="mb-24">
-          <h2 className="text-7xl md:text-9xl lg:text-[12rem] xl:text-[14rem] font-bold text-white leading-[0.9] tracking-tight mb-6">
-            Straight
+          <h2 
+            className="text-7xl md:text-9xl lg:text-[12rem] xl:text-[14rem] font-bold text-white leading-[0.9] tracking-tight uppercase mb-6 whitespace-nowrap"
+            style={{
+              opacity: 1 - scrollProgress * 0.7, // Fades to 30% (0.3), not 0
+              transition: 'opacity 0.2s ease-in', // Fast fade in
+              willChange: 'opacity'
+            }}
+          >
+            STRAIGHT
           </h2>
-          <div className="flex items-center gap-8 mb-6">
-            <h2 className="text-7xl md:text-9xl lg:text-[12rem] xl:text-[14rem] font-bold text-white leading-[0.9] tracking-tight">
-              to the
+          <div className="flex flex-wrap items-baseline gap-4 md:gap-6 lg:gap-8 mb-6">
+            <h2 
+              className="text-7xl md:text-9xl lg:text-[12rem] xl:text-[14rem] font-bold text-white leading-[0.9] tracking-tight uppercase whitespace-nowrap"
+              style={{
+                opacity: 1 - scrollProgress * 0.7, // Fades to 30% (0.3), not 0
+                transition: 'opacity 0.2s ease-in', // Fast fade in
+                willChange: 'opacity'
+              }}
+            >
+              TO THE
             </h2>
-            <div className="w-48 h-48 md:w-64 md:h-64 lg:w-80 lg:h-80 rounded-lg overflow-hidden flex-shrink-0">
+            <div 
+              className="w-48 h-48 md:w-64 md:h-64 lg:w-80 lg:h-80 rounded-lg overflow-hidden flex-shrink-0 inline-block"
+              style={{
+                opacity: 1 - scrollProgress * 0.7, // Fades to 30% (0.3), not 0
+                transition: 'opacity 0.2s ease-in', // Fast fade in
+                willChange: 'opacity'
+              }}
+            >
               <img 
                 src="/685c378db426aeafc7287bf2_work-6-big.avif"
                 alt="Blog"
@@ -47,8 +126,15 @@ const Blog = () => {
               />
             </div>
           </div>
-          <h2 className="text-7xl md:text-9xl lg:text-[12rem] xl:text-[14rem] font-bold text-white leading-[0.9] tracking-tight">
-            bold ideas
+          <h2 
+            className="text-7xl md:text-9xl lg:text-[12rem] xl:text-[14rem] font-bold text-white leading-[0.9] tracking-tight uppercase whitespace-nowrap"
+            style={{
+              opacity: 1 - scrollProgress * 0.7, // Fades to 30% (0.3), not 0
+              transition: 'opacity 0.2s ease-in', // Fast fade in
+              willChange: 'opacity'
+            }}
+          >
+            BOLD IDEAS
           </h2>
         </div>
 

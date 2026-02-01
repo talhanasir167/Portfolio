@@ -43,13 +43,13 @@ const About = () => {
             {[...techStack, ...techStack].map((tech, i) => (
               <div 
                 key={`${tech.name}-${i}`} 
-                className="flex-shrink-0 w-32 h-32 md:w-40 md:h-40 flex items-center justify-center grayscale hover:grayscale-0 transition-all opacity-60 hover:opacity-100 group"
+                className="flex-shrink-0 w-32 h-32 md:w-40 md:h-40 flex items-center justify-center transition-all opacity-80 hover:opacity-100 group hover:scale-110"
                 title={tech.name}
               >
                 <img 
                   src={tech.icon}
                   alt={tech.name}
-                  className="w-full h-full object-contain filter brightness-0 invert group-hover:brightness-100 group-hover:invert-0 transition-all duration-300"
+                  className="w-full h-full object-contain transition-all duration-300"
                   onError={(e) => {
                     // Fallback to text if image fails to load
                     e.target.style.display = 'none'

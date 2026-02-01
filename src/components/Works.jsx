@@ -34,11 +34,11 @@ const works = [
 const Works = () => {
   return (
     <section id="works" className="py-0">
-      <div className="w-full">
-        {works.map((work, index) => (
+      <div className="w-full max-w-[1920px] mx-auto px-6 lg:px-12">
+        {works.map((work) => (
           <div 
             key={work.id}
-            className="relative group cursor-pointer overflow-hidden"
+            className="relative group cursor-pointer overflow-hidden rounded-lg mb-4"
           >
             <div className="relative h-screen min-h-[90vh] flex items-center justify-center">
               <img 

@@ -1,6 +1,6 @@
 const Testimonials = () => {
   return (
-    <section className="py-32 px-6 lg:px-12">
+    <section className="py-16 px-6 lg:px-12">
       <div className="max-w-[1920px] mx-auto">
         <div className="grid md:grid-cols-2 gap-20 items-center mb-32">
           {/* Testimonial Image */}
