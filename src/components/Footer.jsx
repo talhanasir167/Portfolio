@@ -89,7 +89,7 @@ const Footer = () => {
         {/* Copyright */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 pt-8 border-t border-white/5">
           <p className="text-white/60 text-xs font-light">
-            Copyright © Line Studio — powered by Webflow
+            Copyright © Talha Nasir — Software Engineer
           </p>
           <a 
             href="#top"

@@ -62,7 +62,7 @@ const AboutPage = () => {
             </div>
             <div className="space-y-6">
               <p className="text-xl md:text-2xl text-white/80 leading-relaxed font-light">
-                Line Studio® is a versatile creative studio specializing in Branding, Web Design, and Development. 
+                Talha Nasir is a software engineer specializing in Building Web Applications, Backend Development, and Cloud Computing. 
                 We empower clients to elevate their brands, expand their reach, and distinguish themselves in their 
                 industry through impactful solutions and innovative design.
               </p>
@@ -126,11 +126,11 @@ const AboutPage = () => {
               '685c378db426aeafc7287b9f_logo-9.avif',
               '685c378db426aeafc7287ba2_logo-10.avif',
             ].map((logo, i) => (
-              <div key={i} className="flex items-center justify-center grayscale hover:grayscale-0 transition-all opacity-60 hover:opacity-100">
+              <div key={i} className="flex items-center justify-center transition-all opacity-80 hover:opacity-100 group">
                 <img 
                   src={`/${logo}`}
                   alt={`Client ${i + 1}`}
-                  className="w-full h-auto object-contain"
+                  className="w-full h-auto object-contain filter brightness-0 invert group-hover:brightness-100 group-hover:invert-0 transition-all duration-300"
                   onError={(e) => {
                     e.target.style.display = 'none'
                   }}

@@ -1,4 +1,3 @@
-# Line Studio - Content Marketing Agency
 
 A modern, dark-themed portfolio website recreated in React, inspired by the original Webflow design.
 

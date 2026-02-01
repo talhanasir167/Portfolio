@@ -21,7 +21,7 @@ const Testimonials = () => {
           {/* Testimonial Content */}
           <div>
             <p className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-10 leading-tight">
-              "Working with LINE Studio was an exceptional experience from start to finish."
+              "Working with Talha Nasir was an exceptional experience from start to finish."
             </p>
             <div className="h-px bg-white/20 mb-12" />
             

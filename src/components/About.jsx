@@ -23,7 +23,7 @@ const About = () => {
       <div className="max-w-[1920px] mx-auto">
         <div className="text-center max-w-4xl mx-auto mb-24">
           <p className="text-xl md:text-2xl lg:text-3xl text-white/80 leading-relaxed font-light">
-            Line Studio® is a versatile creative studio specializing in Branding, Web Design, and Development. 
+            Talha Nasir is a software engineer specializing in Building Web Applications, Backend Development, and Cloud Computing. 
             We empower clients to elevate their brands, expand their reach, and distinguish themselves in their 
             industry through impactful solutions and innovative design.
           </p>
