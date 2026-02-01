@@ -43,6 +43,17 @@ html {
   animation-play-state: paused;
 }
 
+/* Slower scroll animation for CTA */
+.animate-scroll-fast {
+  animation: scroll 40s linear infinite;
+  display: flex;
+  width: fit-content;
+}
+
+.animate-scroll-fast:hover {
+  animation-play-state: paused;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

@@ -87,22 +87,24 @@ const Blog = () => {
         {/* Section Title with Embedded Image */}
         <div className="mb-24">
           <h2 
-            className="text-7xl md:text-9xl lg:text-[12rem] xl:text-[14rem] font-bold text-white leading-[0.9] tracking-tight uppercase mb-6 whitespace-nowrap"
+            className="text-8xl md:text-[10rem] lg:text-[14rem] xl:text-[16rem] 2xl:text-[18rem] font-bold text-white leading-[0.9] tracking-wider uppercase mb-6 whitespace-nowrap"
             style={{
               opacity: 1 - scrollProgress * 0.7, // Fades to 30% (0.3), not 0
               transition: 'opacity 0.2s ease-in', // Fast fade in
-              willChange: 'opacity'
+              willChange: 'opacity',
+              letterSpacing: '0.05em'
             }}
           >
             STRAIGHT
           </h2>
           <div className="flex flex-wrap items-baseline gap-4 md:gap-6 lg:gap-8 mb-6">
             <h2 
-              className="text-7xl md:text-9xl lg:text-[12rem] xl:text-[14rem] font-bold text-white leading-[0.9] tracking-tight uppercase whitespace-nowrap"
+              className="text-8xl md:text-[10rem] lg:text-[14rem] xl:text-[16rem] 2xl:text-[18rem] font-bold text-white leading-[0.9] tracking-wider uppercase whitespace-nowrap"
               style={{
                 opacity: 1 - scrollProgress * 0.7, // Fades to 30% (0.3), not 0
                 transition: 'opacity 0.2s ease-in', // Fast fade in
-                willChange: 'opacity'
+                willChange: 'opacity',
+                letterSpacing: '0.05em'
               }}
             >
               TO THE
@@ -127,11 +129,12 @@ const Blog = () => {
             </div>
           </div>
           <h2 
-            className="text-7xl md:text-9xl lg:text-[12rem] xl:text-[14rem] font-bold text-white leading-[0.9] tracking-tight uppercase whitespace-nowrap"
+            className="text-8xl md:text-[10rem] lg:text-[14rem] xl:text-[16rem] 2xl:text-[18rem] font-bold text-white leading-[0.9] tracking-wider uppercase whitespace-nowrap"
             style={{
               opacity: 1 - scrollProgress * 0.7, // Fades to 30% (0.3), not 0
               transition: 'opacity 0.2s ease-in', // Fast fade in
-              willChange: 'opacity'
+              willChange: 'opacity',
+              letterSpacing: '0.05em'
             }}
           >
             BOLD IDEAS
